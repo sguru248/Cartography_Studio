@@ -13,12 +13,12 @@ import { item, itemData, itemFile, itemPage, parseItemLink, PortalError } from '
 import type { Origin } from '../model/project';
 
 export interface Toast { id: string; kind: 'info' | 'error'; text: string }
-export interface UiState { started: boolean; busy: string; selected: string | null; toasts: Toast[]; comparing: boolean; user: { name: string; username: string } | null; gallery: 'studio' | 'esri' | 'mine'; openSet: string | null; account: boolean }
+export interface UiState { started: boolean; busy: string; selected: string | null; toasts: Toast[]; comparing: boolean; user: { name: string; username: string } | null; gallery: 'studio' | 'esri' | 'mine'; openSet: string | null; account: boolean; poster: boolean }
 
 class Store {
   history = new History(emptyProject());
   data = new Map<string, Dataset>();
-  ui: UiState = { started: false, busy: '', selected: null, toasts: [], comparing: false, user: null, gallery: 'studio', openSet: null, account: false };
+  ui: UiState = { started: false, busy: '', selected: null, toasts: [], comparing: false, user: null, gallery: 'studio', openSet: null, account: false, poster: false };
   engine: Engine | null = null;
   /** Layers waiting to be framed once the map exists. */
   pendingZoom = false;

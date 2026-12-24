@@ -13,6 +13,11 @@ Esri
   and ArcGIS Pro styles listed under Esri's name belong to Esri and its data providers, and follow Esri's terms.
 - Esri, ArcGIS, ArcGIS Online, ArcGIS Pro and ArcGIS Living Atlas of the World are trademarks of Esri.
 
+City posters
+- Street data is by OpenStreetMap contributors, under the Open Database License. Tiles come from OpenFreeMap in the
+  OpenMapTiles layout. Every poster carries this credit, which must stay on it.
+- The idea was inspired by maptoposter (github.com/originalankur/maptoposter). No code, themes or artwork were copied.
+
 Others
 - Wavy Hatch Fill is by Esri UK.
 - Styles, layers and web maps opened through ArcGIS Online belong to their authors.

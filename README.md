@@ -8,6 +8,7 @@ A just-for-fun way to explore Esri symbology. Open a map file or an ArcGIS layer
 
 - **[John Nelson](https://www.esri.com/arcgis-blog/author/j_nelson)**, cartographer at Esri. His ArcGIS Blog posts inspired this project. The studio templates follow techniques he explains there, and each one links to the post behind it. The styles listed under his name in the gallery are his work.
 - **[Esri](https://www.esri.com)**, for ArcGIS Online, ArcGIS Living Atlas of the World, the basemaps, the ArcGIS Maps SDK for JavaScript, and the web and ArcGIS Pro styles listed under its name. Esri UK made Wavy Hatch Fill.
+- **City posters:** street data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, tiles by [OpenFreeMap](https://openfreemap.org) in the [OpenMapTiles](https://www.openmaptiles.org/) layout. The idea was inspired by [maptoposter](https://github.com/originalankur/maptoposter). No code, themes or artwork were copied from it.
 - **Data providers and other authors.** Credits for basemaps and layers appear on the map. Styles found through search show their owner.
 
 > **Personal, non-commercial project.** Not made, sponsored or endorsed by Esri or by John Nelson. Esri, ArcGIS, ArcGIS Online, ArcGIS Pro and ArcGIS Living Atlas of the World are trademarks of Esri. If you own something shown here and want it changed or removed, it will be.
@@ -36,9 +37,10 @@ Then open http://localhost:5173.
 | **Your styles** | Drop a `.stylx`, `.lyrx`, `.mapx` or look file anywhere. A layer file also brings its classes when the fields match. Kept in your browser |
 | **Data methods** | One style, categories, colour, size, colour and size, relationship (bivariate), fade, which is highest, dot density, heatmap, clusters, hexbins |
 | **Editing** | Symbol layers, effects and blend modes, labels, 20 basemaps without a key that stay put when you change styles, undo and redo, hold to compare |
+| **City poster** | Any city's streets as a print-ready poster: 12 colour themes, 3 layouts, names in other languages, your own layers on top, A4, A3, social and wallpaper sizes |
 | **Export** | PNG, project file, reusable look file, ArcGIS JS web page, ArcGIS Pro `.lyrx` and `.stylx` (beta), new private ArcGIS web map |
 
-Files are read on your computer. They are uploaded only if you save a web map to your own ArcGIS account. If you load a service link, your browser contacts that server. Basemap tiles come from Esri.
+Files are read on your computer. They are uploaded only if you save a web map to your own ArcGIS account. If you load a service link, your browser contacts that server. Basemap tiles come from Esri. City posters load street tiles from OpenFreeMap, and a place search sends the name you type to OpenStreetMap's Nominatim service.
 
 ## Sign in with ArcGIS (optional)
 
@@ -63,6 +65,7 @@ Copy the contents of `dist` to any static web host. Paths are relative, so a sub
 
 ## Known limits
 
+- **City posters.** Side streets show up to about 24 km across on an A4 page. The download is PNG only. The street and place search services are free and have no uptime promise. Nominatim allows one search a second for the whole site and no suggestions while typing. To switch the search off, set `SEARCH` in `src/poster/places.ts`.
 - **ArcGIS Pro `.lyrx` and `.stylx` are beta.** Their structure is tested, but they have not been opened in ArcGIS Pro. Bloom, blur and shadow effects have no equivalent there, and the export dialog lists what is left out.
 - **The JS code export covers the selected layer**, with its style, labels and tiled basemap. It does not include paper textures or the vignette.
 - **File geodatabases and GeoPackages** cannot be read. Export to shapefile or GeoJSON first.
@@ -85,6 +88,7 @@ Copy the contents of `dist` to any static web host. Paths are relative, so a sub
 | `src/map/engine.ts` | Keeps the map in step with the project |
 | `src/io/import.ts` | File and service readers |
 | `src/io/cim-import.ts` | Cleans ArcGIS symbols and turns them into editable ones. Every opened symbol passes through it |
+| `src/poster/` | City posters: themes, street style, lettering, place search |
 | `src/io/stylx.ts` | Reads and writes ArcGIS Pro style files |
 | `src/esri/` | Catalogue, search, web maps and sign-in |
 | `community/` | Extra looks made for this project |

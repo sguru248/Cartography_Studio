@@ -6,15 +6,15 @@ import { textureUrl } from '../symbology/textures';
 import { backdropById } from './backdrops';
 
 declare global { interface Window { $arcgis: any } }
-export type Sdk = Record<'Map' | 'MapView' | 'GeoJSONLayer' | 'GroupLayer' | 'TileLayer' | 'GraphicsLayer' | 'Graphic' | 'Basemap' | 'esriConfig' | 'Extent' | 'TileInfo', any>;
+export type Sdk = Record<'Map' | 'MapView' | 'GeoJSONLayer' | 'GroupLayer' | 'TileLayer' | 'GraphicsLayer' | 'Graphic' | 'Basemap' | 'esriConfig' | 'Extent' | 'TileInfo' | 'VectorTileLayer', any>;
 let sdk: Promise<Sdk> | null = null;
 
 export function loadSdk(): Promise<Sdk> {
   return (sdk ??= (async () => {
     for (let i = 0; !window.$arcgis; i++) { if (i > 400) { sdk = null; throw new Error('The ArcGIS map library could not be loaded. Check your internet connection and reload.'); } await new Promise(r => setTimeout(r, 50)); }
-    const names = ['Map', 'views/MapView', 'layers/GeoJSONLayer', 'layers/GroupLayer', 'layers/TileLayer', 'layers/GraphicsLayer', 'Graphic', 'Basemap', 'config', 'geometry/Extent', 'layers/support/TileInfo'];
+    const names = ['Map', 'views/MapView', 'layers/GeoJSONLayer', 'layers/GroupLayer', 'layers/TileLayer', 'layers/GraphicsLayer', 'Graphic', 'Basemap', 'config', 'geometry/Extent', 'layers/support/TileInfo', 'layers/VectorTileLayer'];
     const m = await window.$arcgis.import(names.map(n => `@arcgis/core/${n}.js`));
-    return { Map: m[0], MapView: m[1], GeoJSONLayer: m[2], GroupLayer: m[3], TileLayer: m[4], GraphicsLayer: m[5], Graphic: m[6], Basemap: m[7], esriConfig: m[8], Extent: m[9], TileInfo: m[10] };
+    return { Map: m[0], MapView: m[1], GeoJSONLayer: m[2], GroupLayer: m[3], TileLayer: m[4], GraphicsLayer: m[5], Graphic: m[6], Basemap: m[7], esriConfig: m[8], Extent: m[9], TileInfo: m[10], VectorTileLayer: m[11] };
   })());
 }
 
@@ -35,7 +35,7 @@ interface Live { group: any; under?: any; main: any; mask?: any; labels?: any; s
 export class Engine {
   live = new Map<string, Live>();
   private backKey = ''; private last: Project | null = null; private offPictures: () => void; private pictureTimer = 0;
-  private back: any; private labelGroup: any;
+  private back: any; private labelGroup: any; private base: any;
   private constructor(private k: Sdk, public view: any, private map: any, private data: (id: string) => Dataset | undefined) {
     this.back = new k.GroupLayer({ title: 'backdrop', listMode: 'hide' }); this.labelGroup = new k.GroupLayer({ title: 'labels', listMode: 'hide' });
     map.addMany([this.back, this.labelGroup]);
@@ -99,7 +99,14 @@ export class Engine {
       ...(fields?.length ? { fields: fields.map(f => ({ name: f.name, alias: f.alias, type: f.type === 'number' ? 'double' : 'string' })) } : {}), ...extra });
   }
 
+  /** Draws a street style under the layers in place of the project's basemap. */
+  async setBase(style: any, color: string) {
+    this.view.background = { color }; if (this.base) return void (await this.base.loadStyle(style));
+    this.map.basemap = null; this.back.removeAll(); this.base = new this.k.VectorTileLayer({ style }); this.back.add(this.base); await this.base.load();
+  }
+
   private syncBackdrop(p: Project) {
+    if (this.base) return;
     const b = p.backdrop; const key = JSON.stringify([b.id, b.color, b.texture, b.textureStrength]); if (key === this.backKey) return; this.backKey = key;
     const def = backdropById(b.id); this.back.removeAll(); this.view.background = { color: b.color };
     const sheet = (symbol: any, o = {}) => { const g = new this.k.GraphicsLayer(o); g.add(new this.k.Graphic({ geometry: WORLD, symbol })); return g; };

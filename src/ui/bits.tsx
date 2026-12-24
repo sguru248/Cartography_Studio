@@ -9,6 +9,7 @@ const P: Record<string, string> = {
   undo: 'M8 5 4 9l4 4M4 9h9a5 5 0 0 1 0 10h-3', redo: 'm16 5 4 4-4 4M20 9h-9a5 5 0 0 0 0 10h3', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', close: 'm6 6 12 12M18 6 6 18',
   eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z', eyeoff: 'm4 4 16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6 7.6A16 16 0 0 0 2.500 12S6 18.500 12 18.500a9 9 0 0 0 3.600-.7',
   up: 'm6 15 6-6 6 6', down: 'm6 9 6 6 6-6', trash: 'M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7', frame: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400', moon: 'M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z',
+  poster: 'M5 3.500h14v17H5zM5 10l5-2 9 4M12.500 3.500 9 15M5 15h14M9 18h6',
   copy: 'M9 9h10v10H9zM5 15V5h10', user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4.500 20c.6-3.600 3.600-5.500 7.500-5.500s6.900 1.900 7.500 5.500', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 4.800v4.400M8 14.800v4.400', compare: 'M12 3v18M4 6h5v12H4M20 6h-5v12h5', export: 'M12 15V4M8 8l4-4 4 4M5 14v5.500h14V14', link: 'M10 14 20 4M14 4h6v6M18 13v6H5V6h6',
 };
 export const Icon = ({ n, s = 18 }: { n: string; s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
