@@ -13,12 +13,12 @@ import { item, itemData, itemFile, itemPage, parseItemLink, PortalError } from '
 import type { Origin } from '../model/project';
 
 export interface Toast { id: string; kind: 'info' | 'error'; text: string }
-export interface UiState { started: boolean; busy: string; selected: string | null; toasts: Toast[]; matchBackdrop: boolean; comparing: boolean; user: { name: string; username: string } | null; gallery: 'studio' | 'esri' | 'mine'; openSet: string | null; account: boolean }
+export interface UiState { started: boolean; busy: string; selected: string | null; toasts: Toast[]; comparing: boolean; user: { name: string; username: string } | null; gallery: 'studio' | 'esri' | 'mine'; openSet: string | null; account: boolean }
 
 class Store {
   history = new History(emptyProject());
   data = new Map<string, Dataset>();
-  ui: UiState = { started: false, busy: '', selected: null, toasts: [], matchBackdrop: true, comparing: false, user: null, gallery: 'studio', openSet: null, account: false };
+  ui: UiState = { started: false, busy: '', selected: null, toasts: [], comparing: false, user: null, gallery: 'studio', openSet: null, account: false };
   engine: Engine | null = null;
   /** Layers waiting to be framed once the map exists. */
   pendingZoom = false;
@@ -39,7 +39,7 @@ class Store {
   forgetHistory() { this.history = new History(this.project); this.emit(); }
   private fixSelection() { if (!this.layer) this.ui = { ...this.ui, selected: this.project.layers[0]?.id ?? null }; this.emit(); }
 
-  updateLayer(id: string, f: (l: MapLayer) => MapLayer, tag = '') { this.commit(p => ({ ...p, layers: p.layers.map(l => (l.id === id ? f(l) : l)) }), tag === 'community' ? tag : tag && `${id}:${tag}`); }
+  updateLayer(id: string, f: (l: MapLayer) => MapLayer, tag = '') { this.commit(p => ({ ...p, layers: p.layers.map(l => (l.id === id ? f(l) : l)) }), tag && `${id}:${tag}`); }
   style(patch: Partial<LayerStyle>, tag = '') { const l = this.layer; if (l) this.updateLayer(l.id, x => ({ ...x, style: { ...x.style, ...patch } }), tag); }
   styleData(patch: Partial<LayerStyle['data']>, tag = '') { const l = this.layer; if (l) this.style({ data: { ...l.style.data, ...patch } }, tag); }
 
@@ -49,9 +49,12 @@ class Store {
   }
   dismiss(id: string) { this.setUi({ toasts: this.ui.toasts.filter(t => t.id !== id) }); }
 
+  /** The basemap changes only when someone picks one. Styles never set it. */
+  setBackdrop(backdrop: Project['backdrop']) { this.commit(p => ({ ...p, backdrop: { ...backdrop } })); }
+
   useTemplate(t: Template) {
     const l = this.layer; if (!l || l.geom !== t.geom) return;
-    this.commit(p => ({ ...p, backdrop: this.ui.matchBackdrop ? backdropState(t.backdrop) : p.backdrop, layers: p.layers.map(x => (x.id === l.id ? { ...x, style: applyTemplate(t, x.style) } : x)) }));
+    this.commit(p => ({ ...p, layers: p.layers.map(x => (x.id === l.id ? { ...x, style: applyTemplate(t, x.style) } : x)) }));
   }
 
   /** Applies a symbol from a style file or a published set. Data and label choices stay. */
@@ -85,9 +88,9 @@ class Store {
       if (own) style = { ...own, origin: { name: 'As published', set: i.name, url: i.source }, opacity: i.opacity ?? 1, blend: i.blend ?? own.blend, effects: i.effects ?? own.effects };
       return { id: uid('l'), name: i.name, geom: i.geom, fields: i.fields, count: i.data.features.length, visible: i.visible !== false, dataId, source: i.source, attribution: i.attribution, secured: i.secured || undefined, where: i.where, style };
     });
-    // On an empty map start from the backdrop that suits the first layer, and give companions a style that fits it.
+    // A new map starts on the basemap that suits its first layer. After that the basemap is left alone.
     const lead = fresh[fresh.length - 1]; const bd = backdropState((templateById(lead.style.template) ?? defaultTemplate(lead.geom)).backdrop);
-    this.commit(p => ({ ...p, title: first && p.title === 'Untitled map' ? lead.name : p.title, backdrop: first ? bd : p.backdrop, layers: [...fresh, ...p.layers].sort((a, b) => rank[a.geom] - rank[b.geom]) }));
+    this.commit(p => ({ ...p, title: first && p.title === 'Untitled map' ? lead.name : p.title, backdrop: first && !this.ui.started ? bd : p.backdrop, layers: [...fresh, ...p.layers].sort((a, b) => rank[a.geom] - rank[b.geom]) }));
     if (first) this.history = new History(this.project);
     this.pendingZoom = true; this.setUi({ started: true, selected: lead.id });
     items.flatMap(i => i.warnings.map(w => `${i.name}: ${w}`)).slice(0, 3).forEach(w => this.toast(w));
@@ -103,7 +106,7 @@ class Store {
         if (!/\.json$/i.test(f.name)) { rest.push(f); continue; }
         const s = openStudioFile(await f.text()); if (!s) { rest.push(f); continue; }
         if (s.type === 'project') this.loadProject(s.project, s.data);
-        else { const l = this.layer; if (!l || l.geom !== s.look.geom) this.toast(`This look is for ${s.look.geom} layers. Select one first.`, 'error'); else { this.commit(p => ({ ...p, backdrop: s.look.backdrop ?? p.backdrop, layers: p.layers.map(x => (x.id === l.id ? { ...x, style: fitLook(s.look.style, x) } : x)) })); this.toast('Look applied.'); } }
+        else { const l = this.layer; if (!l || l.geom !== s.look.geom) this.toast(`This look is for ${s.look.geom} layers. Select one first.`, 'error'); else { this.commit(p => ({ ...p, layers: p.layers.map(x => (x.id === l.id ? { ...x, style: fitLook(s.look.style, x) } : x)) })); this.toast('Look applied.'); } }
       }
       if (rest.length) { const r = await importFiles(rest); this.addImported(r.layers); r.errors.forEach(e => this.toast(e, 'error')); }
     } catch (e: any) { this.toast(e?.message ?? 'That file could not be opened.', 'error'); } finally { this.setUi({ busy: '' }); }

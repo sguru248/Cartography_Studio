@@ -35,7 +35,7 @@ Then open http://localhost:5173.
 | **Published styles** | 81 style sets by Esri and John Nelson (5 of them link to ArcGIS Pro only), and a search of every public style on ArcGIS Online. One click applies a symbol |
 | **Your styles** | Drop a `.stylx`, `.lyrx`, `.mapx` or look file anywhere. A layer file also brings its classes when the fields match. Kept in your browser |
 | **Data methods** | One style, categories, colour, size, colour and size, relationship (bivariate), fade, which is highest, dot density, heatmap, clusters, hexbins |
-| **Editing** | Symbol layers, effects and blend modes, labels, 20 backdrops without a key, undo and redo, hold to compare |
+| **Editing** | Symbol layers, effects and blend modes, labels, 20 basemaps without a key that stay put when you change styles, undo and redo, hold to compare |
 | **Export** | PNG, project file, reusable look file, ArcGIS JS web page, ArcGIS Pro `.lyrx` and `.stylx` (beta), new private ArcGIS web map |
 
 Files are read on your computer. They are uploaded only if you save a web map to your own ArcGIS account. If you load a service link, your browser contacts that server. Basemap tiles come from Esri.

@@ -12,7 +12,7 @@ import { AddData, openSample, SAMPLES, Start } from './Start';
 import { store, useStore } from './store';
 import { EffectsPanel, LabelsPanel, SymbolPanel } from './StylePanels';
 
-const TABS = [['style', 'Styles'], ['data', 'Data'], ['symbol', 'Symbol'], ['effects', 'Effects'], ['labels', 'Labels'], ['backdrop', 'Backdrop']] as const;
+const TABS = [['style', 'Styles'], ['data', 'Data'], ['symbol', 'Symbol'], ['effects', 'Effects'], ['labels', 'Labels'], ['backdrop', 'Basemap']] as const;
 type Tab = (typeof TABS)[number][0];
 
 function LegendView({ legends }: { legends: { id: string; legend: Legend; mask: boolean }[] }) {
@@ -48,7 +48,7 @@ function MapPane() {
 
 function BackdropPanel({ onKey }: { onKey: () => void }) {
   const s = useStore(); const b = s.project.backdrop; const set = (p: Partial<typeof b>, tag = '') => store.commit(x => ({ ...x, backdrop: { ...x.backdrop, ...p } }), tag); const has = !!sessionStorage.getItem('arcgis-key');
-  return <>{(['Surfaces', 'Earth', 'Reference', 'ArcGIS account'] as const).map(g => <Section key={g} title={g} aside={g === 'ArcGIS account' ? <button type="button" onClick={onKey}>{has ? 'Change key' : 'Add key'}</button> : undefined}>{g === 'ArcGIS account' && !has ? <p className="hint">These basemaps need an ArcGIS API key.</p> : <div className="backs">{BACKDROPS.filter(x => x.group === g).map(x => <button key={x.id} type="button" aria-pressed={b.id === x.id} onClick={() => store.commit(p => ({ ...p, backdrop: backdropState(x.id) }))}><i style={{ background: x.color }} />{x.name}</button>)}</div>}</Section>)}
+  return <><p className="hint basenote">Your basemap stays the same when you change symbol styles.</p>{(['Surfaces', 'Earth', 'Reference', 'ArcGIS account'] as const).map(g => <Section key={g} title={g} aside={g === 'ArcGIS account' ? <button type="button" onClick={onKey}>{has ? 'Change key' : 'Add key'}</button> : undefined}>{g === 'ArcGIS account' && !has ? <p className="hint">These basemaps need an ArcGIS API key.</p> : <div className="backs">{BACKDROPS.filter(x => x.group === g).map(x => <button key={x.id} type="button" aria-pressed={b.id === x.id} onClick={() => store.setBackdrop(backdropState(x.id))}><i style={{ background: x.color }} />{x.name}</button>)}</div>}</Section>)}
     <Section title="Adjust"><Color label="Base colour" value={b.color} onChange={color => set({ color }, 'bdcolor')} /><Select label="Texture" value={b.texture} options={[{ id: 'none', name: 'None' }, ...TEXTURES.filter(t => t.use === 'backdrop')]} onChange={texture => set({ texture, textureStrength: b.textureStrength || 0.5 })} /><Slider label="Texture strength" value={Math.round(b.textureStrength * 100)} min={0} max={100} unit="%" onChange={v => set({ textureStrength: v / 100 }, 'bdtex')} /><Slider label="Vignette" value={Math.round(b.vignette * 100)} min={0} max={80} unit="%" onChange={v => set({ vignette: v / 100 }, 'bdvig')} /></Section></>;
 }
 
