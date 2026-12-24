@@ -75,7 +75,7 @@ export function App() {
   useEffect(() => {
     const has = (e: DragEvent) => e.dataTransfer?.types.includes('Files'); let depth = 0;
     const enter = (e: DragEvent) => { if (has(e)) { depth++; setOver(true); } }, leave = (e: DragEvent) => { if (has(e) && --depth <= 0) { depth = 0; setOver(false); } }, ov = (e: DragEvent) => { if (has(e)) e.preventDefault(); };
-    const drop = (e: DragEvent) => { if (!has(e)) return; e.preventDefault(); depth = 0; setOver(false); setDlg(null); store.openFiles([...(e.dataTransfer?.files ?? [])]); };
+    const drop = (e: DragEvent) => { if (!has(e)) return; e.preventDefault(); depth = 0; setOver(false); const files = [...(e.dataTransfer?.files ?? [])]; if (store.dropTo && store.ui.poster) return store.dropTo(files); setDlg(null); store.openFiles(files); };
     const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if (!(e.ctrlKey || e.metaKey) || t.matches('input:not([type=range]):not([type=checkbox]):not([type=color]),textarea')) return; const k = e.key.toLowerCase(); if (k === 'z' && !e.shiftKey) { e.preventDefault(); store.undo(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); store.redo(); } };
     const unload = (e: BeforeUnloadEvent) => { if (store.dirty && store.project.layers.length && !(window as any).__test) e.preventDefault(); };
     const on: [string, any][] = [['dragenter', enter], ['dragleave', leave], ['dragover', ov], ['drop', drop], ['keydown', key], ['beforeunload', unload]]; on.forEach(([n, f]) => addEventListener(n, f)); return () => on.forEach(([n, f]) => removeEventListener(n, f)); }, []);

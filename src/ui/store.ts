@@ -19,6 +19,8 @@ export interface UiState { started: boolean; busy: string; selected: string | nu
 class Store {
   history = new History(emptyProject());
   data = new Map<string, Dataset>();
+  /** Set by a screen that takes dropped files itself. */
+  dropTo: ((f: File[]) => void) | null = null;
   ui: UiState = { started: false, busy: '', selected: null, toasts: [], comparing: false, user: null, gallery: 'studio', openSet: null, account: false, poster: false, art: 'city' };
   engine: Engine | null = null;
   /** Layers waiting to be framed once the map exists. */

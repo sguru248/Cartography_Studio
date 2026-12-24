@@ -8,8 +8,8 @@ import { coordText, pageById, PAGES, THEMES, type Page, type Spot, type Theme } 
 import { Icon, Section, Select, Toggle } from '../bits';
 import { store, useStore } from '../store';
 
-export type Kind = 'city' | 'ridges' | 'people';
-export const KINDS: { id: Kind; name: string }[] = [{ id: 'city', name: 'City streets' }, { id: 'ridges', name: 'Ridgelines' }, { id: 'people', name: '3D population' }];
+export type Kind = 'city' | 'ridges' | 'rivers' | 'people';
+export const KINDS: { id: Kind; name: string }[] = [{ id: 'city', name: 'City streets' }, { id: 'ridges', name: 'Ridgelines' }, { id: 'rivers', name: 'Rivers' }, { id: 'people', name: '3D population' }];
 export interface Common { theme: string; page: string; layout: Layout; city: string; line: string; local: string; showLocal: boolean; showCoords: boolean; lat: number; lon: number; km: number }
 export const named = (c: Place) => ({ city: c.name, line: c.area === c.name ? '' : c.area, local: c.local ?? '' });
 type Size = { w: number; h: number };
@@ -23,11 +23,15 @@ interface Props<T extends Common> {
   /** Gets the map ready for the file, then gives back how to draw it and a message for the person. */
   paint: (page: Page) => Promise<{ draw: (g: CanvasRenderingContext2D) => void; said: string }>;
   ready: boolean; status: ReactNode; places: Place[]; hint: string; onPick: (c: Place) => void; plainWords?: boolean; onAbout: string;
+  /** Maps made of many lines save several times faster without the graphics card. */
+  lines?: boolean;
+  /** A click or tap that did not move the map. */
+  onTap?: (at: Spot) => void;
   /** Sections between the lettering and the page size. */
   children: ReactNode; chip: (t: Theme) => ReactNode; foot: ReactNode;
 }
 
-export function ArtFrame<T extends Common>({ p, set, theme, credit, size, maxFit = 1, move: moved, map, paint, ready, status, places, hint, onPick, plainWords, onAbout, children, chip, foot }: Props<T>) {
+export function ArtFrame<T extends Common>({ p, set, theme, credit, size, maxFit = 1, move: moved, map, paint, ready, status, places, hint, onPick, plainWords, onAbout, onTap, lines, children, chip, foot }: Props<T>) {
   const s = useStore(); const [saving, setSaving] = useState(false), [sheet, setSheet] = useState(true); const latest = useRef(p); latest.current = p;
   const stage = useRef<HTMLDivElement>(null), words = useRef<HTMLCanvasElement>(null), hands = useRef(new Map<number, { x: number; y: number }>()); const [room, setRoom] = useState({ w: 0, h: 0 }); const [faces, setFaces] = useState(false);
   const page = pageById(p.page); const fit = Math.min(maxFit, room.w / size.w, room.h / size.h) || 0.1;
@@ -38,17 +42,18 @@ export function ArtFrame<T extends Common>({ p, set, theme, credit, size, maxFit
   /** Moves and zooms by hand. `at` is in page units. */
   const move = (from: Spot, to: Spot, zoom = 1) => { const q = moved(latest.current, from, to, zoom); latest.current = { ...latest.current, ...q }; set(q); };
   const spot = (e: { clientX: number; clientY: number }) => { const r = words.current!.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * size.w, y: ((e.clientY - r.top) / r.height) * size.h }; };
-  const down = (e: RPointer) => { (e.target as Element).setPointerCapture(e.pointerId); hands.current.set(e.pointerId, spot(e)); };
-  const drag = (e: RPointer) => { const h = hands.current, was = h.get(e.pointerId); if (!was) return; const now = spot(e); const other = [...h].find(([id]) => id !== e.pointerId)?.[1];
+  const tap = useRef<{ x: number; y: number } | null>(null);
+  const down = (e: RPointer) => { (e.target as Element).setPointerCapture(e.pointerId); hands.current.set(e.pointerId, spot(e)); tap.current = hands.current.size === 1 ? { x: e.clientX, y: e.clientY } : null; };
+  const drag = (e: RPointer) => { const h = hands.current, was = h.get(e.pointerId); if (!was) return; const now = spot(e); if (tap.current) { if (Math.hypot(e.clientX - tap.current.x, e.clientY - tap.current.y) < 5) return; tap.current = null; } const other = [...h].find(([id]) => id !== e.pointerId)?.[1];
     if (other) { const mid = (q: typeof now) => ({ x: (q.x + other.x) / 2, y: (q.y + other.y) / 2 }), far = (q: typeof now) => Math.max(20, Math.hypot(q.x - other.x, q.y - other.y)); move(mid(was), mid(now), far(now) / far(was)); } else move(was, now); h.set(e.pointerId, now); };
-  const up = (e: RPointer) => { hands.current.delete(e.pointerId); };
+  const up = (e: RPointer) => { hands.current.delete(e.pointerId); if (tap.current && e.type === 'pointerup') onTap?.(spot(e)); tap.current = null; };
   const mover = useRef(move); mover.current = move; const spotter = useRef(spot); spotter.current = spot;
   useEffect(() => { const c = words.current!; const wheel = (e: WheelEvent) => { e.preventDefault(); const at = spotter.current(e); mover.current(at, at, Math.exp(-Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1))) * 0.0018)); }; c.addEventListener('wheel', wheel, { passive: false }); return () => c.removeEventListener('wheel', wheel); }, []);
   const mid = { x: size.w / 2, y: size.h / 2 }; const keys = (e: React.KeyboardEvent) => { const d = size.w / 14; const by = ({ ArrowLeft: [d, 0], ArrowRight: [-d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] } as Record<string, number[]>)[e.key]; if (by) { e.preventDefault(); move(mid, { x: mid.x + by[0], y: mid.y + by[1] }); } else if (e.key === '+' || e.key === '=') move(mid, mid, 1.2); else if (e.key === '-') move(mid, mid, 1 / 1.2); };
 
   const save = async () => { setSaving(true); try {
     // The page is made last: a browser may drop a large canvas that waits for a map to load.
-    const { draw, said } = await paint(page); await loadFaces(); const c = document.createElement('canvas'); c.width = page.w; c.height = page.h; const g = c.getContext('2d')!; g.fillStyle = theme.bg; g.fillRect(0, 0, page.w, page.h); g.imageSmoothingQuality = 'high';
+    const { draw, said } = await paint(page); await loadFaces(); const c = document.createElement('canvas'); c.width = page.w; c.height = page.h; const g = c.getContext('2d', { willReadFrequently: !!lines })!; g.fillStyle = theme.bg; g.fillRect(0, 0, page.w, page.h); g.imageSmoothingQuality = 'high';
     draw(g); drawLettering(g, page.w, page.h, theme, text);
     if (g.getImageData(page.w >> 1, 0, 1, 1).data[3] < 255) throw new Error('Your browser ran out of graphics memory. Close some tabs, or try a smaller size.');
     const b = await new Promise<Blob | null>(r => c.toBlob(r, 'image/png')); if (!b) throw new Error('This size is too large for your browser. Try a smaller one.');

@@ -106,3 +106,5 @@ dialog { border: 1px solid var(--ink); padding: 0; background: var(--panel); col
 @media (max-width: 900px) { .studio.poster { grid-template: 50px minmax(0, 1fr) auto / minmax(0, 1fr); } .poster .top .mark { display: inline; } .stage { padding: 12px; } }
 @media (max-width: 480px) { .tools { gap: 0; } .tools .icon { padding: 6px; width: 35px; } .tools .primary { margin-left: 4px; padding: 6px 9px; } .tools .primary svg { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.drop.small { padding: 12px 14px; } .drop.small b { font-size: 15px; } .drop.small small { margin: 0; } .ownfile { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; } .ownfile span { overflow-wrap: anywhere; }
+.original { border-top: 1px solid var(--line); padding: 8px 0 0; } .original summary { cursor: pointer; font-weight: 600; } .original p { margin: 6px 0; } .original ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; } .original li { display: flex; justify-content: space-between; gap: 10px; } .original li span { color: var(--mute); white-space: nowrap; }

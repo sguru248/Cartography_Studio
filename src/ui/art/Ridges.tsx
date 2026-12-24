@@ -36,7 +36,7 @@ export function RidgeArt() {
   const go = (c: Place) => set({ ...named(c), showLocal: p.showLocal && !!c.local, lat: c.lat, lon: c.lon, km: c.km, ...(c.box ? (c.box[3] - c.box[2] < 90 && c.box[1] - c.box[0] > 0.12 ? frameBox(c.box, size, 20, MAX) : { km: c.box[3] - c.box[2] >= 90 ? MAX : 40 }) : {}) });
   const low = got && shaped && shaped.max - shaped.min < 40;
 
-  return <ArtFrame p={p} set={set} theme={theme} credit={terrainCredit(view, size)} size={size} maxFit={2} ready={!!got && !error} places={PLACES} hint="Mountain, island or 25.9, 56.1" onPick={go} onAbout="Ridgeline map of" plainWords={p.border} chip={t => <RidgeChip t={t} />}
+  return <ArtFrame p={p} set={set} theme={theme} credit={terrainCredit(view, size)} size={size} maxFit={2} lines ready={!!got && !error} places={PLACES} hint="Mountain, island or 25.9, 56.1" onPick={go} onAbout="Ridgeline map of" plainWords={p.border} chip={t => <RidgeChip t={t} />}
     move={(o, from, to, zoom) => shiftView({ lat: o.lat, lon: o.lon, km: o.km, turn: o.turn }, size, from, to, zoom, MIN, MAX)}
     map={f => <Fit f={f} set={setFit}><canvas ref={canvas} className="artmap" style={{ transform: follow }} /></Fit>}
     paint={async pg => { const list = ridges(profiles(await load(), p).rows, area.box, area.rise); return { said: 'Poster downloaded.', draw: g => { g.save(); g.scale(pg.w / size.w, pg.h / size.h); drawRidges(g, list, area.clip, theme, p); g.restore(); } }; }}

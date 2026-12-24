@@ -24,6 +24,15 @@ Ridgelines
   Full list: github.com/tilezen/joerd/blob/master/docs/attribution.md
 - The idea was inspired by ridge_map (Colin Carroll) and Peak Map (Andrei Kashcha). No code was copied.
 
+Rivers
+- The files in public/hydro are adapted from HydroATLAS v1.0 (RiverATLAS and BasinATLAS), CC BY 4.0. They were joined,
+  simplified, thinned and repacked. Cite: Linke, S., Lehner, B., Ouellet Dallaire, C. and others (2019). Global
+  hydro-environmental sub-basin and river reach characteristics at high spatial resolution. Scientific Data 6:283.
+  doi.org/10.1038/s41597-019-0300-6
+- HydroRIVERS, HydroBASINS and HydroLAKES are linked for people to download themselves. They are not hosted here and
+  keep their own licences (www.hydrosheds.org).
+- The idea was inspired by the river maps of Grasshopper Geography. No artwork, names or colour sets were copied.
+
 3D population
 - Population: WorldPop (www.worldpop.org), 2020 population density at 1 km and 100 m, CC BY 4.0. The app averages it
   into towers.
