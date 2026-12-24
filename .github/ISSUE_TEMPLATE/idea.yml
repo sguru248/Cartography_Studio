@@ -1,0 +1,16 @@
+name: Idea
+description: A style, feature or improvement
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the map or task, not only the button.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A link or picture that shows it, with credit to its author.

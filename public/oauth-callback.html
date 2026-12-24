@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Esri's sign-in window returns here. The page hands the answer to the app that opened it, then closes. -->
+<html lang="en"><head><meta charset="utf-8"><title>Signing in</title><meta name="referrer" content="no-referrer"></head>
+<body><p>Signing in. You can close this window if it stays open.</p>
+<script>
+(function () {
+  var o = window.opener;
+  try {
+    if (o && o.location.origin === location.origin) {
+      if (location.hash) o.dispatchEvent(new o.CustomEvent('arcgis:auth:hash', { detail: location.hash }));
+      else if (location.search) o.dispatchEvent(new o.CustomEvent('arcgis:auth:location:search', { detail: location.search }));
+    }
+  } catch (e) { /* opened by another site: do nothing */ }
+  window.close();
+})();
+</script></body></html>

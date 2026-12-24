@@ -1,0 +1,87 @@
+{
+  "kind": "cartography-studio-look",
+  "version": 1,
+  "geom": "polygon",
+  "name": "Ledger",
+  "author": "Cartography Studio contributors",
+  "licence": "CC0-1.0",
+  "description": "Ruled lines inside a double border, like an old accounts book.",
+  "style": {
+    "scale": 1,
+    "opacity": 1,
+    "blend": "normal",
+    "effects": {},
+    "data": {
+      "method": "single",
+      "classes": 5,
+      "classification": "quantile",
+      "ramp": "lagoon"
+    },
+    "labels": {
+      "on": false,
+      "font": "Avenir Next LT Pro",
+      "size": 10,
+      "color": "#2b2622",
+      "halo": "#fffdf6",
+      "haloSize": 1.5,
+      "placement": "auto"
+    },
+    "main": "#3e6b57",
+    "accent": "#a23b3b",
+    "stack": [
+      {
+        "id": "a",
+        "name": "Border",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "width": 1.3
+      },
+      {
+        "id": "b",
+        "name": "Inner border",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "accent",
+          "a": 0.8
+        },
+        "width": 0.6,
+        "fx": {
+          "offset": -2.6
+        }
+      },
+      {
+        "id": "c",
+        "name": "Ruling",
+        "kind": "hatch",
+        "on": true,
+        "paint": {
+          "c": "main",
+          "a": 0.6
+        },
+        "width": 0.4,
+        "sep": 5,
+        "angle": 0
+      },
+      {
+        "id": "d",
+        "name": "Page",
+        "kind": "fill",
+        "on": true,
+        "paint": {
+          "c": "#fbf7e6"
+        }
+      }
+    ]
+  },
+  "backdrop": {
+    "id": "linen",
+    "color": "#efe4cf",
+    "texture": "linen",
+    "textureStrength": 0.6,
+    "vignette": 0
+  }
+}

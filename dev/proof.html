@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8"><title>Effect proof</title>
+<script>if(new URLSearchParams(location.search).has('tick'))window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);</script>
+<link rel="stylesheet" href="https://js.arcgis.com/5.2/esri/themes/light/main.css">
+<script type="module" src="https://js.arcgis.com/5.2/"></script>
+<style>html,body,#v{margin:0;height:100%;background:#fff}</style><div id="v"></div>
+<script type="module">
+while (!window.$arcgis) await new Promise(r => setTimeout(r, 50));
+const [Map, MapView, GeoJSONLayer, GroupLayer] = await $arcgis.import(["@arcgis/core/Map.js","@arcgis/core/views/MapView.js","@arcgis/core/layers/GeoJSONLayer.js","@arcgis/core/layers/GroupLayer.js"]);
+const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
+g.fillStyle = '#fc6'; g.fillRect(0,0,32,32); g.fillStyle = '#630'; g.fillRect(4,4,8,8); g.fillRect(20,20,8,8);
+const tex = c.toDataURL();
+const cim = symbol => ({ type:'cim', data:{ type:'CIMSymbolReference', symbol } });
+const poly = (...symbolLayers) => cim({ type:'CIMPolygonSymbol', symbolLayers });
+const line = (...symbolLayers) => cim({ type:'CIMLineSymbol', symbolLayers });
+const fill = (color, effects=[]) => ({ type:'CIMSolidFill', enable:true, color, effects });
+const stroke = (color, width, effects=[]) => ({ type:'CIMSolidStroke', enable:true, color, width, capStyle:'Round', joinStyle:'Round', effects });
+const grad = (a,b) => ({ type:'CIMFixedColorRamp', colors:[a,b], arrangement:'Default' });
+const ramp = (a,b) => ({ type:'CIMLinearContinuousColorRamp', fromColor:a, toColor:b });
+const sq = { type:'CIMVectorMarker', enable:true, size:8, frame:{xmin:-5,ymin:-5,xmax:5,ymax:5}, markerGraphics:[{ type:'CIMMarkerGraphic', geometry:{ rings:[[[-5,-5],[-5,5],[5,5],[5,-5],[-5,-5]]] }, symbol:{ type:'CIMPolygonSymbol', symbolLayers:[fill([200,40,40,255])] } }] };
+const N=[30,60,120,255], R=[220,60,40,255], T=[220,60,40,0];
+const wave = { type:'CIMGeometricEffectWave', amplitude:4, period:14, waveform:'Sinus', seed:1 };
+const P = {
+  donut: poly(fill(R,[{type:'CIMGeometricEffectDonut', width:8, method:'Mitered', option:'Accurate'}])),
+  buffer: poly(fill([240,230,200,255]), stroke(N,1,[{type:'CIMGeometricEffectBuffer', size:6}]), stroke(N,1,[{type:'CIMGeometricEffectBuffer', size:14}])),
+  offsetIn: poly(stroke(N,2,[{type:'CIMGeometricEffectOffset', offset:-6, method:'Rounded', option:'Accurate'}])),
+  move: poly(fill(R), fill([0,0,0,90],[{type:'CIMGeometricEffectMove', offsetX:6, offsetY:-6}])),
+  hatchWave: poly({ type:'CIMHatchFill', enable:true, separation:12, rotation:0, lineSymbol:{ type:'CIMLineSymbol', symbolLayers:[stroke(N,2,[wave])] } }),
+  hatch: poly({ type:'CIMHatchFill', enable:true, separation:6, rotation:45, lineSymbol:{ type:'CIMLineSymbol', symbolLayers:[stroke(N,1.5)] } }),
+  gradStroke: poly({ type:'CIMGradientStroke', enable:true, width:16, colorRamp:ramp(R,T), gradientMethod:'AcrossLine', gradientSize:100, gradientSizeUnits:'Relative', gradientType:'Continuous', interval:12, capStyle:'Butt', joinStyle:'Round' }),
+  gradFill: poly({ type:'CIMGradientFill', enable:true, colorRamp:ramp(R,N), gradientMethod:'Linear', angle:45, gradientSize:100, gradientSizeUnits:'Relative', gradientType:'Continuous', interval:12 }),
+  pictureFill: poly({ type:'CIMPictureFill', enable:true, url:tex, height:16, scaleX:1, tintColor:[255,255,255,255] }),
+  markerGrid: poly({ ...sq, markerPlacement:{ type:'CIMMarkerPlacementInsidePolygon', gridType:'Fixed', stepX:12, stepY:12, randomness:0, seed:1, clipping:'RemoveIfCenterOutsidePolygon' } }),
+  markerRandom: poly({ ...sq, size:3, markerPlacement:{ type:'CIMMarkerPlacementInsidePolygon', gridType:'Random', stepX:6, stepY:6, randomness:100, seed:1, clipping:'ClipAtBoundary' } }),
+  donutMarker: poly({ ...sq, size:3, effects:[{type:'CIMGeometricEffectDonut', width:10, method:'Mitered', option:'Accurate'}], markerPlacement:{ type:'CIMMarkerPlacementInsidePolygon', gridType:'Random', stepX:5, stepY:5, randomness:100, seed:1, clipping:'ClipAtBoundary' } }),
+  waveStroke: poly(stroke(N,2,[{...wave, waveform:'Random', amplitude:2, period:6}])),
+  pictureStroke: poly({ type:'CIMPictureStroke', enable:true, url:tex, width:10, tintColor:[255,255,255,255], capStyle:'Butt', joinStyle:'Round' }),
+};
+const L = {
+  taper: line(fill(N,[{type:'CIMGeometricEffectTaperedPolygon', fromWidth:0, toWidth:12, length:0}])),
+  dashes: line(stroke(R,4,[{type:'CIMGeometricEffectDashes', dashTemplate:[10,6,2,6], lineDashEnding:'NoConstraint'}])),
+  cased: line(stroke([255,255,255,255],3), stroke(N,7)),
+  gradAcross: line({ type:'CIMGradientStroke', enable:true, width:16, colorRamp:ramp(R,T), gradientMethod:'AcrossLine', gradientSize:100, gradientSizeUnits:'Relative', gradientType:'Continuous', interval:12, capStyle:'Butt', joinStyle:'Round' }),
+  gradAlong: line({ type:'CIMGradientStroke', enable:true, width:8, colorRamp:ramp(R,N), gradientMethod:'AlongLine', gradientSize:100, gradientSizeUnits:'Relative', gradientType:'Continuous', interval:12, capStyle:'Butt', joinStyle:'Round' }),
+  along: line({ ...sq, markerPlacement:{ type:'CIMMarkerPlacementAlongLineSameSize', placementTemplate:[18], angleToLine:true, endings:'NoConstraint' } }),
+};
+const blob = (type, coordinates, props={}) => URL.createObjectURL(new Blob([JSON.stringify({ type:'FeatureCollection', features:[{ type:'Feature', id:1, properties:{ n:5, ...props }, geometry:{ type, coordinates } }] })]));
+const layers = []; let i = 0; const at = () => { const k=i++; return [k%7*10, -Math.floor(k/7)*10]; };
+const ring = (x,y) => [[[x,y],[x+2,y+7],[x+4,y+5],[x+7,y+7.5],[x+8,y+1],[x+4,y+2],[x,y]]];
+const lab = (t)=>({ title:t });
+for (const [k,s] of Object.entries(P)) { const [x,y]=at(); layers.push(new GeoJSONLayer({ ...lab(k), url:blob('Polygon', ring(x,y)), renderer:{ type:'simple', symbol:s } })); }
+for (const [k,s] of Object.entries(L)) { const [x,y]=at(); layers.push(new GeoJSONLayer({ ...lab(k), url:blob('LineString', [[x,y],[x+3,y+6],[x+5,y+2],[x+8,y+7]]), renderer:{ type:'simple', symbol:s } })); }
+{ const [x,y]=at(); layers.push(new GroupLayer({ title:'innerGlow', layers:[
+  new GeoJSONLayer({ url:blob('Polygon', ring(x,y)), renderer:{ type:'simple', symbol:poly(fill(R)) } }),
+  new GeoJSONLayer({ url:blob('Polygon', ring(x,y)), blendMode:'destination-in', effect:'blur(6px)', renderer:{ type:'simple', symbol:poly(stroke([0,0,0,255],14)) } }) ] })); }
+const pts=(x,y)=>URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features:Array.from({length:60},(_,j)=>({type:'Feature',id:j+1,properties:{n:j},geometry:{type:'Point',coordinates:[x+4+3*Math.sin(j*3)*Math.cos(j),y+4+3*Math.cos(j*7)]}}))})]));
+{ const [x,y]=at(); layers.push(new GeoJSONLayer({ title:'heatmap', url:pts(x,y), renderer:{ type:'heatmap', field:'n', radius:12, minDensity:0, maxDensity:.3, colorStops:[{ratio:0,color:[0,0,255,0]},{ratio:.3,color:'#38f'},{ratio:1,color:'#f40'}] } })); }
+{ const [x,y]=at(); layers.push(new GeoJSONLayer({ title:'cluster', url:pts(x,y), renderer:{ type:'simple', symbol:{type:'simple-marker',color:'#f40',size:6} }, featureReduction:{ type:'cluster', clusterRadius:40 } })); }
+{ const [x,y]=at(); layers.push(new GeoJSONLayer({ title:'dotDensity', url:blob('Polygon', ring(x,y), { a:400, b:200 }), renderer:{ type:'dot-density', attributes:[{field:'a',color:'#d33'},{field:'b',color:'#36c'}], dotValue:1, outline:null } })); }
+const view = new MapView({ container:'v', map:new Map({ layers }), extent:{ xmin:-2, ymin:-41, xmax:70, ymax:9, spatialReference:4326 } });
+window.view = view;
+await view.when(); window.res = {};
+await Promise.all(layers.map(async l => { try { await view.whenLayerView(l); res[l.title]='ok'; } catch (e) { res[l.title] = String(e.message||e); } }));
+for(let k=0;k<100&&view.updating;k++)await new Promise(r=>setTimeout(r,200));
+const s=await view.takeScreenshot({format:'png'});await fetch('/__save/shots/proof.png',{method:'POST',body:await (await fetch(s.dataUrl)).blob()});
+window.ready = !view.updating;
+</script>

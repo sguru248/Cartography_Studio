@@ -1,0 +1,77 @@
+{
+  "kind": "cartography-studio-look",
+  "version": 1,
+  "geom": "line",
+  "name": "Triple rule",
+  "author": "Cartography Studio contributors",
+  "licence": "CC0-1.0",
+  "description": "Three fine parallel lines, borrowed from engraved title borders.",
+  "style": {
+    "scale": 1,
+    "opacity": 1,
+    "blend": "normal",
+    "effects": {},
+    "data": {
+      "method": "single",
+      "classes": 5,
+      "classification": "quantile",
+      "ramp": "lagoon"
+    },
+    "labels": {
+      "on": false,
+      "font": "Avenir Next LT Pro",
+      "size": 10,
+      "color": "#2b2622",
+      "halo": "#fffdf6",
+      "haloSize": 1.5,
+      "placement": "auto"
+    },
+    "main": "#22384f",
+    "accent": "#22384f",
+    "stack": [
+      {
+        "id": "a",
+        "name": "Centre",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "width": 1.6
+      },
+      {
+        "id": "b",
+        "name": "Left",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "width": 0.5,
+        "fx": {
+          "offset": 2.4
+        }
+      },
+      {
+        "id": "c",
+        "name": "Right",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "width": 0.5,
+        "fx": {
+          "offset": -2.4
+        }
+      }
+    ]
+  },
+  "backdrop": {
+    "id": "pale",
+    "color": "#eef0ec",
+    "texture": "paper",
+    "textureStrength": 0.4,
+    "vignette": 0
+  }
+}

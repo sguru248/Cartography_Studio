@@ -1,0 +1,17 @@
+Cartography Studio
+Copyright 2026 The Cartography Studio contributors
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This is an independent project. It is not made, sponsored or endorsed by Esri or by John Nelson.
+ArcGIS, ArcGIS Online, ArcGIS Pro and ArcGIS Living Atlas of the World are trademarks of Esri.
+
+What this licence does not cover
+- The ArcGIS Maps SDK for JavaScript, basemaps and ArcGIS services. They load from Esri and follow Esri's terms.
+- Styles, layers and web maps opened through ArcGIS Online. They belong to their authors. This project stores only
+  their item IDs, titles and credits, and shows the licence wording that each author published.
+- Looks in the "community" folder. Each file names its author and licence.
+- Bundled libraries and fonts. Their licences are in public/third-party-licences.txt.
+
+The studio templates were inspired by techniques in John Nelson's posts on the ArcGIS Blog. The textures, thumbnails
+and sample data were made for this project.

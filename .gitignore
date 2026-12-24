@@ -1,0 +1,10 @@
+node_modules
+dist
+dev/shots
+.env
+.env.local
+# Published styles belong to their authors and must not be handed out with this project.
+*.stylx
+*.lyrx
+*.mapx
+*.ppkx

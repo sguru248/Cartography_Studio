@@ -1,0 +1,80 @@
+{
+  "kind": "cartography-studio-look",
+  "version": 1,
+  "geom": "polygon",
+  "name": "Risograph",
+  "author": "Cartography Studio contributors",
+  "licence": "CC0-1.0",
+  "description": "Two inks slightly out of register, as a cheap printer would do it.",
+  "style": {
+    "scale": 1,
+    "opacity": 1,
+    "blend": "multiply",
+    "effects": {},
+    "data": {
+      "method": "single",
+      "classes": 5,
+      "classification": "quantile",
+      "ramp": "lagoon"
+    },
+    "labels": {
+      "on": false,
+      "font": "Avenir Next LT Pro",
+      "size": 10,
+      "color": "#2b2622",
+      "halo": "#fffdf6",
+      "haloSize": 1.5,
+      "placement": "auto"
+    },
+    "main": "#e8505b",
+    "accent": "#2a4d9b",
+    "stack": [
+      {
+        "id": "a",
+        "name": "Blue ink",
+        "kind": "hatch",
+        "on": true,
+        "paint": {
+          "c": "accent",
+          "a": 0.7
+        },
+        "width": 1.1,
+        "sep": 3.4,
+        "angle": 28
+      },
+      {
+        "id": "b",
+        "name": "Red ink",
+        "kind": "fill",
+        "on": true,
+        "paint": {
+          "c": "main",
+          "a": 0.62
+        },
+        "fx": {
+          "move": [
+            1.6,
+            -1.2
+          ]
+        }
+      },
+      {
+        "id": "c",
+        "name": "Edge",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "accent"
+        },
+        "width": 0.7
+      }
+    ]
+  },
+  "backdrop": {
+    "id": "paper",
+    "color": "#f6f0df",
+    "texture": "paper",
+    "textureStrength": 0.4,
+    "vignette": 0
+  }
+}

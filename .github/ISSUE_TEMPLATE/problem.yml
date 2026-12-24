@@ -1,0 +1,27 @@
+name: Something does not work
+description: A map, file, style or export behaves wrongly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: "1. Open the Island atlas sample  2. Choose ..."
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: ArcGIS item or style, if one is involved
+      description: A public link only. Do not post private data, tokens or keys.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and computer
+      placeholder: Chrome on Windows 11

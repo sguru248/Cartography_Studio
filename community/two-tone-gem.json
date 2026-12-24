@@ -1,0 +1,70 @@
+{
+  "kind": "cartography-studio-look",
+  "version": 1,
+  "geom": "point",
+  "name": "Two-tone gem",
+  "author": "Cartography Studio contributors",
+  "licence": "CC0-1.0",
+  "description": "A diamond with a light core. It stays readable at small sizes.",
+  "style": {
+    "scale": 1,
+    "opacity": 1,
+    "blend": "normal",
+    "effects": {},
+    "data": {
+      "method": "single",
+      "classes": 5,
+      "classification": "quantile",
+      "ramp": "lagoon"
+    },
+    "labels": {
+      "on": false,
+      "font": "Avenir Next LT Pro",
+      "size": 10,
+      "color": "#2b2622",
+      "halo": "#fffdf6",
+      "haloSize": 1.5,
+      "placement": "auto"
+    },
+    "main": "#0f766e",
+    "accent": "#f0d9a0",
+    "stack": [
+      {
+        "id": "a",
+        "name": "Core",
+        "kind": "marker",
+        "on": true,
+        "paint": {
+          "c": "accent"
+        },
+        "shape": "diamond",
+        "size": 5
+      },
+      {
+        "id": "b",
+        "name": "Gem",
+        "kind": "marker",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "shape": "diamond",
+        "size": 12,
+        "outline": {
+          "paint": {
+            "c": "main",
+            "mix": -0.45
+          },
+          "width": 0.9
+        }
+      }
+    ]
+  },
+  "backdrop": {
+    "id": "paper",
+    "color": "#f1e6cf",
+    "texture": "paper",
+    "textureStrength": 0.4,
+    "vignette": 0
+  }
+}

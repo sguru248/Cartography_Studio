@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Draws every gallery thumbnail with the real engine and saves it to public/thumbs. Open while the dev server runs. -->
+<meta charset="utf-8"><title>Thumbnails</title>
+<script src="/dev/hidden-window.js"></script>
+<link rel="stylesheet" href="https://js.arcgis.com/5.2/esri/themes/light/main.css">
+<script type="module" src="https://js.arcgis.com/5.2/"></script>
+<style>body{margin:0;background:#ccc}.m{width:480px;height:320px}</style><div id="a" class="m"></div><div id="b" class="m"></div>
+<script type="module">
+import { Engine } from '/src/map/engine.ts';
+import { TEMPLATES, applyTemplate, templateById } from '/src/symbology/templates.ts';
+import { backdropState } from '/src/map/backdrops.ts';
+import { normalise } from '/src/io/import.ts';
+const data = new Map(), info = {};
+await Promise.all(['coastline','districts','elevation','rivers','towns'].map(async n => { const [l] = normalise(n, await (await fetch(`/samples/${n}.geojson`)).json()); data.set(n, l.data); info[n] = l; }));
+const layer = (n, style, id = n) => ({ id, name: n, geom: info[n].geom, fields: info[n].fields, count: 1, visible: true, dataId: n, style });
+const styled = (t, d = {}, s = {}) => { const x = applyTemplate(t); return { ...x, ...s, data: { ...x.data, ...d } }; };
+const cat = (t, field = 'land_use') => ({ method: 'category', field, ramp: t.catRamp });
+const land = (dark, tex) => { const s = applyTemplate(templateById('hatched')); s.main = dark ? '#ffffff' : '#6d6452'; s.accent = s.main; s.stack = [{ id: 'q', name: 'e', kind: 'stroke', on: true, width: .8, paint: { c: 'main', a: dark ? .28 : .5 } }, { id: 'p', name: 'l', kind: 'fill', on: true, paint: { c: 'main', a: dark ? .05 : .09 } }]; return s; };
+const D = { 'paper-cut': ['elevation', { method: 'color', field: 'elevation', classes: 8, classification: 'equal', ramp: 'lagoon', reverse: true }], 'water-lines': ['coastline', {}], 'bevelled-lake': ['coastline', {}], 'wave-water': ['coastline', {}], lifted: ['coastline', {}], smokey: ['elevation', { method: 'color', field: 'elevation', classes: 6, classification: 'equal', ramp: 'lava' }], 'ink-stipple': ['coastline', {}], 'inner-glow': ['districts', 'cat'], hatched: ['districts', 'cat'], chalkboard: ['districts', 'cat'], 'plastic-bricks': ['elevation', { method: 'color', field: 'elevation', classes: 6, classification: 'equal', ramp: 'moss', reverse: false }] };
+const VIEW = { polygon: { x: -29.95, y: 37.5, z: 7.3 }, line: { x: -29.95, y: 37.5, z: 7.6 }, point: { x: -29.95, y: 37.5, z: 8 } };
+const only = new URLSearchParams(location.search).get('only')?.split(','); const jobs = TEMPLATES.filter(t => !only || only.includes(t.id));
+window.thumbs = { total: jobs.length, done: [], slow: [], errors: [] };
+addEventListener('error', e => window.thumbs.errors.push(String(e.message))); const ce = console.error; console.error = (...a) => { window.thumbs.errors.push(a.map(String).join(' ').slice(0, 200)); ce(...a); };
+const S = window.thumbs, shots = {}; let k = 0;
+await Promise.all(['a', 'b'].map(async id => {
+  const e = await Engine.create(document.getElementById(id), i => data.get(i), { interactive: false });
+  while (k < jobs.length) {
+    const t = jobs[k++]; const b = backdropState(t.backdrop); const dark = ['night', 'imagery', 'dim-imagery', 'dark', 'chalkboard', 'phosphor'].includes(t.backdrop);
+    let layers; if (t.geom === 'polygon') { const [n, d] = D[t.id] ?? ['districts', 'cat']; layers = [layer(n, styled(t, d === 'cat' ? cat(t) : d))]; }
+    else { const n = t.geom === 'line' ? 'rivers' : 'towns'; layers = [layer(n, styled(t, t.geom === 'point' && t.id !== 'points-of-light' ? { method: 'size', field: 'population', classes: 5, classification: 'natural' } : {})), layer('coastline', land(dark))]; }
+    const v = VIEW[t.geom]; e.view.center = [v.x, v.y]; e.view.zoom = v.z;
+    try { e.sync({ version: 1, title: '', subtitle: '', backdrop: b, layers }); if (!await e.idle(12000)) S.slow.push(t.id);
+      const shot = await e.screenshot({ format: 'jpg', quality: 86 }); await fetch(`/__save/thumbs/${t.id}.jpg`, { method: 'POST', body: await (await fetch(shot.dataUrl)).blob() }); shots[t.id] = shot.dataUrl; S.done.push(t.id); }
+    catch (x) { S.errors.push(t.id + ': ' + x.message); }
+  }
+}));
+// Contact sheets for a quick look
+const W = 6; for (const g of ['point', 'line', 'polygon']) { const ts = TEMPLATES.filter(t => t.geom === g); const c = document.createElement('canvas'); c.width = W * 330; c.height = Math.ceil(ts.length / W) * 240; const q = c.getContext('2d'); q.fillStyle = '#fff'; q.fillRect(0, 0, c.width, c.height); q.font = '16px sans-serif'; q.fillStyle = '#000';
+  await Promise.all(ts.map((t, i) => new Promise(r => { const m = new Image(); m.onload = m.onerror = () => { if (m.width) q.drawImage(m, (i % W) * 330 + 4, Math.floor(i / W) * 240 + 2, 322, 214); q.fillText(t.id, (i % W) * 330 + 6, Math.floor(i / W) * 240 + 232); r(); }; m.src = shots[t.id] ?? ""; })));
+  await fetch(`/__save/shots/sheet-${g}.png`, { method: 'POST', body: await new Promise(r => c.toBlob(r)) }); }
+S.finished = true;
+</script>

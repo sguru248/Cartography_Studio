@@ -1,0 +1,89 @@
+{
+  "kind": "cartography-studio-look",
+  "version": 1,
+  "geom": "point",
+  "name": "Survey target",
+  "author": "Cartography Studio contributors",
+  "licence": "CC0-1.0",
+  "description": "A crisp ring and centre dot, like a mark on a site plan.",
+  "style": {
+    "scale": 1,
+    "opacity": 1,
+    "blend": "normal",
+    "effects": {},
+    "data": {
+      "method": "single",
+      "classes": 5,
+      "classification": "quantile",
+      "ramp": "lagoon"
+    },
+    "labels": {
+      "on": false,
+      "font": "Avenir Next LT Pro",
+      "size": 10,
+      "color": "#2b2622",
+      "halo": "#fffdf6",
+      "haloSize": 1.5,
+      "placement": "auto"
+    },
+    "main": "#c2410c",
+    "accent": "#1c2b33",
+    "stack": [
+      {
+        "id": "a",
+        "name": "Centre",
+        "kind": "marker",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "shape": "circle",
+        "size": 3
+      },
+      {
+        "id": "b",
+        "name": "Ring",
+        "kind": "marker",
+        "on": true,
+        "paint": {
+          "c": "#ffffff",
+          "a": 0.55
+        },
+        "shape": "circle",
+        "size": 11,
+        "outline": {
+          "paint": {
+            "c": "main"
+          },
+          "width": 1.6
+        }
+      },
+      {
+        "id": "c",
+        "name": "Outer ring",
+        "kind": "marker",
+        "on": true,
+        "paint": {
+          "c": "#ffffff",
+          "a": 0
+        },
+        "shape": "circle",
+        "size": 17,
+        "outline": {
+          "paint": {
+            "c": "accent",
+            "a": 0.55
+          },
+          "width": 0.6
+        }
+      }
+    ]
+  },
+  "backdrop": {
+    "id": "pale",
+    "color": "#eef0ec",
+    "texture": "paper",
+    "textureStrength": 0.4,
+    "vignette": 0
+  }
+}

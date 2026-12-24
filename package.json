@@ -1,0 +1,43 @@
+{
+  "name": "cartography-studio",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Drop in a map file or open an ArcGIS layer, pick a hand-crafted style, and see it on your own data.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "licences": "node scripts/licences.mjs",
+    "build": "node scripts/licences.mjs && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sample": "node scripts/make-sample.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/libre-caslon-display": "^5.3.1",
+    "@tmcw/togeojson": "^7.1.4",
+    "jszip": "^3.10.2",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shpjs": "^6.2.0",
+    "sql.js": "^1.17.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@turf/turf": "^7.5.1",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "d3-contour": "^4.0.3",
+    "d3-delaunay": "^6.0.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "cartography-studio-look",
+  "version": 1,
+  "geom": "line",
+  "name": "Garden path",
+  "author": "Cartography Studio contributors",
+  "licence": "CC0-1.0",
+  "description": "Round stepping stones on a soft verge.",
+  "style": {
+    "scale": 1,
+    "opacity": 1,
+    "blend": "normal",
+    "effects": {},
+    "data": {
+      "method": "single",
+      "classes": 5,
+      "classification": "quantile",
+      "ramp": "lagoon"
+    },
+    "labels": {
+      "on": false,
+      "font": "Avenir Next LT Pro",
+      "size": 10,
+      "color": "#2b2622",
+      "halo": "#fffdf6",
+      "haloSize": 1.5,
+      "placement": "auto"
+    },
+    "main": "#8c6f4a",
+    "accent": "#a9bf8a",
+    "stack": [
+      {
+        "id": "a",
+        "name": "Stones",
+        "kind": "marker",
+        "on": true,
+        "paint": {
+          "c": "main"
+        },
+        "shape": "circle",
+        "size": 4,
+        "step": 6.5,
+        "outline": {
+          "paint": {
+            "c": "main",
+            "mix": -0.4
+          },
+          "width": 0.5
+        }
+      },
+      {
+        "id": "b",
+        "name": "Verge",
+        "kind": "stroke",
+        "on": true,
+        "paint": {
+          "c": "accent",
+          "a": 0.75
+        },
+        "width": 8,
+        "under": true
+      }
+    ]
+  },
+  "backdrop": {
+    "id": "paper",
+    "color": "#f1e6cf",
+    "texture": "paper",
+    "textureStrength": 0.4,
+    "vignette": 0
+  }
+}

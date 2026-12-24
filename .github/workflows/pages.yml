@@ -1,0 +1,33 @@
+# Publishes the site only when someone starts it by hand: Actions, Publish site, Run workflow.
+# First set Settings, Pages, Source to "GitHub Actions". For sign-in, add a repository variable ARCGIS_CLIENT_ID.
+name: Publish site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_ARCGIS_CLIENT_ID: ${{ vars.ARCGIS_CLIENT_ID }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
