@@ -37,7 +37,7 @@ describe('lettering', () => {
 describe('places', () => {
   it('reads typed coordinates', () => { expect(parseCoords('25.2, 55.27')).toEqual({ lat: 25.2, lon: 55.27 }); expect(parseCoords('33.9 S, 70.6 W')).toEqual({ lat: -33.9, lon: -70.6 }); expect(parseCoords('Dubai')).toBeNull(); expect(parseCoords('95, 10')).toBeNull(); });
   it('has sound ready-made cities', () => { for (const c of CITIES) { expect(Math.abs(c.lat)).toBeLessThan(85); expect(c.km).toBeLessThanOrEqual(24); } });
-  it('reads a search result and keeps the frame near the centre', () => { const r = { name: 'Dubai', lat: '25.07', lon: '55.17', boundingbox: ['23', '26', '53', '57'], address: { country: 'United Arab Emirates' }, namedetails: { name: 'دبي' } }; expect(readPlace(r)).toEqual({ name: 'Dubai', area: 'United Arab Emirates', local: 'دبي', lat: 25.07, lon: 55.17, km: 20 }); expect(readPlace({ lat: 'x' })).toBeNull(); });
+  it('reads a search result and keeps the frame near the centre', () => { const r = { name: 'Dubai', lat: '25.07', lon: '55.17', boundingbox: ['23', '26', '53', '57'], address: { country: 'United Arab Emirates' }, namedetails: { name: 'دبي' } }; expect(readPlace(r)).toEqual({ name: 'Dubai', area: 'United Arab Emirates', local: 'دبي', lat: 25.07, lon: 55.17, km: 20, box: [23, 26, 53, 57] }); expect(readPlace({ lat: 'x' })).toBeNull(); });
   it('asks once per name and explains a refusal', async () => {
     let n = 0; const ok = (async () => { n++; return new Response(JSON.stringify([{ name: 'A', lat: 1, lon: 2 }])); }) as any; await findPlaces('Same  Town', ok); await findPlaces('same town', ok); expect(n).toBe(1);
     await expect(findPlaces('other', (async () => new Response('', { status: 429 })) as any)).rejects.toThrow(/busy/);

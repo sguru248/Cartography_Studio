@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Engine } from '../map/engine';
 import { BACKDROPS, backdropState } from '../map/backdrops';
 import type { Legend } from '../symbology/renderers';
@@ -9,9 +9,10 @@ import { DataPanel } from './DataPanel';
 import { ExportDialog } from './ExportDialog';
 import { Gallery } from './Gallery';
 import { AddData, openSample, SAMPLES, Start } from './Start';
-import { PosterStudio } from './Poster';
 import { store, useStore } from './store';
 import { EffectsPanel, LabelsPanel, SymbolPanel } from './StylePanels';
+
+const MapArt = lazy(() => import('./art/MapArt').then(m => ({ default: m.MapArt })));
 
 const TABS = [['style', 'Styles'], ['data', 'Data'], ['symbol', 'Symbol'], ['effects', 'Effects'], ['labels', 'Labels'], ['backdrop', 'Basemap']] as const;
 type Tab = (typeof TABS)[number][0];
@@ -84,11 +85,11 @@ export function App() {
   const count = s.project.layers.length; useEffect(() => { if (count) setDlg(d => (d === 'add' ? null : d)); }, [count]);
   const cmp = (v: boolean) => store.setUi({ comparing: v }); const canUndo = s.history.past.length > 0;
   return <>
-    {s.ui.poster ? <PosterStudio onAdd={() => setDlg('add')} /> : !s.ui.started ? <Start /> : <div className="studio">
+    {s.ui.poster ? <Suspense fallback={<p className="status">Opening</p>}><MapArt onAdd={() => setDlg('add')} /></Suspense> : !s.ui.started ? <Start /> : <div className="studio">
       <header className="top"><span className="mark">Cartography Studio</span><input className="title" aria-label="Map title" value={s.project.title} onChange={e => store.commit(p => ({ ...p, title: e.target.value }), 'title')} />
         <div className="tools"><IconBtn n="undo" label="Undo" disabled={!canUndo} onClick={store.undo} /><IconBtn n="redo" label="Redo" disabled={!s.history.future.length} onClick={store.redo} />
           <button type="button" className={`icon ${s.ui.comparing ? 'on' : ''}`} aria-label="Hold to compare with the last change" title="Hold to compare with the last change" disabled={!canUndo} onPointerDown={() => cmp(true)} onPointerUp={() => cmp(false)} onPointerLeave={() => s.ui.comparing && cmp(false)} onKeyDown={e => (e.key === ' ' || e.key === 'Enter') && !e.repeat && cmp(true)} onKeyUp={() => cmp(false)} onBlur={() => s.ui.comparing && cmp(false)}><Icon n="compare" /></button>
-          <IconBtn n={dark ? 'sun' : 'moon'} label={dark ? 'Use light theme' : 'Use dark theme'} onClick={() => { localStorage.setItem('theme', dark ? 'light' : 'dark'); setDark(!dark); }} /><IconBtn n="poster" label="Make a city poster" onClick={() => store.setUi({ poster: true })} /><IconBtn n="user" on={!!s.ui.user} label={s.ui.user ? `Signed in to ArcGIS as ${s.ui.user.name}` : 'ArcGIS account'} onClick={() => store.setUi({ account: true })} /><button type="button" className="primary" disabled={!count} onClick={() => setDlg('export')}><Icon n="export" s={16} /> Export</button></div></header>
+          <IconBtn n={dark ? 'sun' : 'moon'} label={dark ? 'Use light theme' : 'Use dark theme'} onClick={() => { localStorage.setItem('theme', dark ? 'light' : 'dark'); setDark(!dark); }} /><IconBtn n="poster" label="Make map art" onClick={() => store.setUi({ poster: true })} /><IconBtn n="user" on={!!s.ui.user} label={s.ui.user ? `Signed in to ArcGIS as ${s.ui.user.name}` : 'ArcGIS account'} onClick={() => store.setUi({ account: true })} /><button type="button" className="primary" disabled={!count} onClick={() => setDlg('export')}><Icon n="export" s={16} /> Export</button></div></header>
       <Layers onAdd={() => setDlg('add')} /><MapPane />
       <aside className={`panel ${sheet ? '' : 'closed'}`} aria-label="Style settings"><button type="button" className="grab" aria-expanded={sheet} onClick={() => setSheet(!sheet)}>{sheet ? 'Hide settings' : 'Show settings'}</button>
         <div className="tabs" role="tablist">{TABS.map(([id, n]) => <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setSheet(true); }}>{n}</button>)}</div>

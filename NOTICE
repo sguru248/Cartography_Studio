@@ -18,6 +18,18 @@ City posters
   OpenMapTiles layout. Every poster carries this credit, which must stay on it.
 - The idea was inspired by maptoposter (github.com/originalankur/maptoposter). No code, themes or artwork were copied.
 
+Ridgelines
+- Heights come from Terrain Tiles (Mapzen, on AWS Open Data), built from USGS, NOAA and other public sources. Each map
+  carries the credits for its area, which must stay on it.
+  Full list: github.com/tilezen/joerd/blob/master/docs/attribution.md
+- The idea was inspired by ridge_map (Colin Carroll) and Peak Map (Andrei Kashcha). No code was copied.
+
+3D population
+- Population: WorldPop (www.worldpop.org), 2020 population density at 1 km and 100 m, CC BY 4.0. The app averages it
+  into towers.
+- Country outlines: Esri World Countries (Generalized), loaded live from ArcGIS Online and never copied here.
+- The idea was inspired by maps made with rayshader (Tyler Morgan-Wall). No code was copied.
+
 Others
 - Wavy Hatch Fill is by Esri UK.
 - Styles, layers and web maps opened through ArcGIS Online belong to their authors.

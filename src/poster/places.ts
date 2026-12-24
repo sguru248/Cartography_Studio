@@ -1,7 +1,9 @@
 /** Finds a place for a poster: ready-made cities, typed coordinates, or a search of OpenStreetMap names. */
 export interface Place { name: string; area: string; local?: string; lat: number; lon: number; km: number;
   /** A town of lanes rather than roads, so footpaths belong on its poster. */
-  walk?: boolean }
+  walk?: boolean;
+  /** South, north, west and east edges. */
+  box?: [number, number, number, number] }
 export const CITIES: Place[] = [
   { name: 'Dubai', area: 'United Arab Emirates', local: 'دبي', lat: 25.13, lon: 55.2, km: 22 }, { name: 'Abu Dhabi', area: 'United Arab Emirates', local: 'أبو ظبي', lat: 24.468, lon: 54.37, km: 17 },
   { name: 'Venice', area: 'Italy', local: 'Venezia', lat: 45.4375, lon: 12.3345, km: 5, walk: true }, { name: 'Paris', area: 'France', lat: 48.8606, lon: 2.3376, km: 12 },
@@ -22,7 +24,7 @@ export function readPlace(r: any): Place | null {
   const own = String(r.namedetails?.name ?? '').trim().slice(0, 60); const b = (r.boundingbox ?? []).map(Number);
   // A city's official limits often take in desert or sea, so the frame stays close to the centre.
   const wide = b.length === 4 && b.every(Number.isFinite) ? Math.abs(b[3] - b[2]) * 111 * Math.cos((lat * Math.PI) / 180) : 14;
-  return { name, area: String(r.address?.country ?? '').slice(0, 60), ...(own && own !== name ? { local: own } : {}), lat, lon, km: Math.round(Math.max(4, Math.min(20, wide))) };
+  return { name, area: String(r.address?.country ?? '').slice(0, 60), ...(own && own !== name ? { local: own } : {}), lat, lon, km: Math.round(Math.max(4, Math.min(20, wide))), ...(b.length === 4 && b.every(Number.isFinite) ? { box: b as Place['box'] } : {}) };
 }
 export const placeNote = (r: any) => String(r.display_name ?? '').split(',').slice(1).map((x: string) => x.trim()).filter(Boolean).slice(-3).join(', ');
 

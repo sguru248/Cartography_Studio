@@ -3,7 +3,9 @@ import { isLatin, type Theme } from './poster';
 
 export type Layout = 'centre' | 'corner' | 'plate';
 export const LAYOUTS: { id: Layout; name: string }[] = [{ id: 'centre', name: 'Centred' }, { id: 'corner', name: 'Corner' }, { id: 'plate', name: 'Nameplate' }];
-export interface Words { layout: Layout; city: string; line: string; local: string; coords: string; credit: string }
+export interface Words { layout: Layout; city: string; line: string; local: string; coords: string; credit: string;
+  /** Leaves out the soft fade behind the words, for maps that stop above them. */
+  plain?: boolean }
 const FACE = '"Libre Caslon Display", "Sakkal Majalla", "Geeza Pro", "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif', PLAIN = '"Hanken Grotesk Variable", "Segoe UI", system-ui, sans-serif';
 export const loadFaces = () => Promise.all([document.fonts.load('40px "Libre Caslon Display"', 'Aa'), document.fonts.load('40px "Hanken Grotesk Variable"', 'Aa')]).catch(() => {});
 
@@ -32,7 +34,7 @@ export function drawLettering(g: CanvasRenderingContext2D, W: number, H: number,
     credit(H - 26 * u); g.restore(); return;
   }
   const mid = o.layout === 'centre', x = mid ? W / 2 : 62 * u, align: CanvasTextAlign = mid ? 'center' : 'left', max = W - 124 * u; const words = !!(city || line || local || o.coords);
-  fade(H, H - (words ? 470 : 90) * u, words ? 1 : 0.7); if (mid) fade(0, 150 * u, 0.75);
+  if (!o.plain) { fade(H, H - (words ? 470 : 90) * u, words ? 1 : 0.7); if (mid) fade(0, 150 * u, 0.75); }
   let y = H - 62 * u; credit(H - 24 * u);
   if (o.coords) { write(g, o.coords, x, y, { size: 20 * u, face: PLAIN, gap: 0.06, max, align, alpha: 0.85, weight: 450 }); y -= 38 * u; }
   if (line) { write(g, line, x, y, { size: 27 * u, face: PLAIN, gap: mid ? 0.22 : 0.02, caps: mid, max, align, weight: 450 }); y -= 44 * u; }
