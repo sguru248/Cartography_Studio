@@ -1,4 +1,4 @@
-/** Looks contributed by people through the `community` folder. Each is a saved look with an author, a licence and a sentence about it. */
+/** Extra looks kept in the `community` folder. Each is a saved look with an author, a licence and a sentence about it. */
 import { fitLook, openStudioFile } from '../export/export';
 import type { Backdrop, Geom, LayerStyle, MapLayer } from '../model/project';
 

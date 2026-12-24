@@ -11,7 +11,7 @@ const text = import.meta.glob(['/{src,community,docs,public,scripts,tests,.githu
 describe('repository contents', () => {
   it('holds no ArcGIS style, layer or project files', () => expect(styleFiles).toEqual([]));
   it('holds no keys or tokens', () => { expect(Object.keys(text).length).toBeGreaterThan(40); const bad = Object.entries(text).filter(([, t]) => /AAPK[\w-]{20}|AAPT[\w-]{20}|[?&]token=[\w-]{20}|client_secret\s*[=:]\s*["']?\w{12}/.test(t)).map(([f]) => f); expect(bad).toEqual([]); });
-  it('leaves the client ID empty for every fork', () => expect(text['/.env.example'] ?? '').not.toMatch(/CLIENT_ID=\S/));
+  it('leaves the client ID empty in the example settings', () => expect(text['/.env.example'] ?? '').not.toMatch(/CLIENT_ID=\S/));
   it('sends people to ArcGIS Pro for sets a web map cannot draw', () => { expect(ESRI_PRO.find(s => s.title === 'Mining')?.proOnly).toBeTruthy(); expect(SETS.filter(s => s.proOnly).length).toBeLessThan(8); });
 });
 describe('linked services in saved web maps', () => {

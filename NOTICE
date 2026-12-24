@@ -1,17 +1,24 @@
-Cartography Studio
-Copyright 2026 The Cartography Studio contributors
+Cartography Studio: work that belongs to others
 
-Licensed under the Apache License, Version 2.0. See LICENSE.
+This is a personal, non-commercial project. It is not made, sponsored or endorsed by Esri or by John Nelson.
 
-This is an independent project. It is not made, sponsored or endorsed by Esri or by John Nelson.
-ArcGIS, ArcGIS Online, ArcGIS Pro and ArcGIS Living Atlas of the World are trademarks of Esri.
+John Nelson
+- The studio templates were inspired by techniques in John Nelson's posts on the ArcGIS Blog:
+  https://www.esri.com/arcgis-blog/author/j_nelson
+- The styles listed under John Nelson's name in the gallery are John Nelson's work. Most are published under the Esri
+  Master License Agreement.
 
-What this licence does not cover
-- The ArcGIS Maps SDK for JavaScript, basemaps and ArcGIS services. They load from Esri and follow Esri's terms.
-- Styles, layers and web maps opened through ArcGIS Online. They belong to their authors. This project stores only
-  their item IDs, titles and credits, and shows the licence wording that each author published.
-- Looks in the "community" folder. Each file names its author and licence.
-- Bundled libraries and fonts. Their licences are in public/third-party-licences.txt.
+Esri
+- The ArcGIS Maps SDK for JavaScript, basemaps, ArcGIS services, ArcGIS Living Atlas of the World layers, and the web
+  and ArcGIS Pro styles listed under Esri's name belong to Esri and its data providers, and follow Esri's terms.
+- Esri, ArcGIS, ArcGIS Online, ArcGIS Pro and ArcGIS Living Atlas of the World are trademarks of Esri.
 
-The studio templates were inspired by techniques in John Nelson's posts on the ArcGIS Blog. The textures, thumbnails
-and sample data were made for this project.
+Others
+- Wavy Hatch Fill is by Esri UK.
+- Styles, layers and web maps opened through ArcGIS Online belong to their authors.
+- Bundled libraries and fonts keep their own licences: public/third-party-licences.txt.
+
+Published styles and layers are not stored in this project. It holds only their item IDs, titles, credits and links,
+and shows the licence wording that each author published. They load live from ArcGIS Online.
+
+The textures, thumbnails and sample data were made for this project.

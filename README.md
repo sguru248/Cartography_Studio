@@ -1,8 +1,16 @@
 # Cartography Studio
 
-Open a map file or an ArcGIS layer, click a style, see it on your own data, adjust it, export it. Everything runs in the browser.
+A just-for-fun way to explore Esri symbology. Open a map file or an ArcGIS layer, click a style, see it on your own data, adjust it, export it. Everything runs in the browser.
 
-> **Independent project.** Not made, sponsored or endorsed by Esri or by John Nelson. Maps, basemaps, layers and published styles load from Esri's servers and keep their own terms.
+## Credit
+
+**The ideas and the published styles belong to other people. Full credit goes to them.**
+
+- **[John Nelson](https://www.esri.com/arcgis-blog/author/j_nelson)**, cartographer at Esri. His ArcGIS Blog posts inspired this project. The studio templates follow techniques he explains there, and each one links to the post behind it. The styles listed under his name in the gallery are his work.
+- **[Esri](https://www.esri.com)**, for ArcGIS Online, ArcGIS Living Atlas of the World, the basemaps, the ArcGIS Maps SDK for JavaScript, and the web and ArcGIS Pro styles listed under its name. Esri UK made Wavy Hatch Fill.
+- **Data providers and other authors.** Credits for basemaps and layers appear on the map. Styles found through search show their owner.
+
+> **Personal, non-commercial project.** Not made, sponsored or endorsed by Esri or by John Nelson. Esri, ArcGIS, ArcGIS Online, ArcGIS Pro and ArcGIS Living Atlas of the World are trademarks of Esri. If you own something shown here and want it changed or removed, it will be.
 
 ## Run it
 
@@ -23,7 +31,7 @@ Then open http://localhost:5173.
 | Area | Details |
 |---|---|
 | **Inputs** | Search of public ArcGIS layers and web maps, Living Atlas shelf, your own content after sign-in, ArcGIS item links, shapefile (`.zip`, or loose `.shp` + `.dbf` + `.prj`), GeoJSON, KML, KMZ, GPX, TopoJSON, Esri JSON, CSV with coordinates, ArcGIS Feature/Map service link, GeoJSON link |
-| **Studio styles** | 38 templates: 9 for points, 13 for lines, 16 for areas, plus looks from the community. "Preview all on my data" draws every template on your layer |
+| **Studio styles** | 38 templates: 9 for points, 13 for lines, 16 for areas, plus 6 extra looks. "Preview all on my data" draws every template on your layer |
 | **Published styles** | 81 style sets by Esri and John Nelson (5 of them link to ArcGIS Pro only), and a search of every public style on ArcGIS Online. One click applies a symbol |
 | **Your styles** | Drop a `.stylx`, `.lyrx`, `.mapx` or look file anywhere. A layer file also brings its classes when the fields match. Kept in your browser |
 | **Data methods** | One style, categories, colour, size, colour and size, relationship (bivariate), fade, which is highest, dot density, heatmap, clusters, hexbins |
@@ -40,7 +48,7 @@ Public content needs no account. To open your own content or save web maps, set 
 
 This is a summary, not legal advice.
 
-- This project holds only item IDs, titles, credits and links. The styles themselves load live from ArcGIS Online.
+- Published styles are not part of this project's code. It holds only their item IDs, titles, credits and links. The styles load live from ArcGIS Online.
 - Most of John Nelson's styles are under the Esri Master License Agreement. Each set shows the licence its author states. Some state none.
 - Esri asks for credit, and does not allow commercial use of Living Atlas content without its agreement.
 - Exported files can contain a published symbol. Its author's terms still apply to that symbol.
@@ -51,7 +59,7 @@ This is a summary, not legal advice.
 npm run build
 ```
 
-Copy the contents of `dist` to any static web host. Paths are relative, so a subfolder works. Check Esri's terms for your intended use of the basemaps before you publish.
+Copy the contents of `dist` to any static web host. Paths are relative, so a subfolder works. Keep the credits visible, and keep the site free of charge and advertising.
 
 ## Known limits
 
@@ -79,7 +87,7 @@ Copy the contents of `dist` to any static web host. Paths are relative, so a sub
 | `src/io/cim-import.ts` | Cleans ArcGIS symbols and turns them into editable ones. Every opened symbol passes through it |
 | `src/io/stylx.ts` | Reads and writes ArcGIS Pro style files |
 | `src/esri/` | Catalogue, search, web maps and sign-in |
-| `community/` | Looks shared by people. See [CONTRIBUTING.md](CONTRIBUTING.md) |
+| `community/` | Extra looks made for this project |
 | `src/export/` | The exports |
 | `dev/thumbs.html` | Redraws gallery thumbnails into `public/thumbs` (add `?only=template-id`) |
 | `scripts/make-sample.mjs` | Rebuilds the fictional sample island (`npm run sample`) |
@@ -98,10 +106,8 @@ Point symbols must not mix vector and picture markers: the renderer then slows d
 - StoryMaps and Instant Apps hand-off from a saved web map
 - ArcGIS Hub search, 3D scenes, checks for colour blindness and contrast
 
-## Licence
+## Copyright
 
-[Apache 2.0](LICENSE). See [NOTICE](NOTICE) for what it does not cover.
+This is not an open-source project. See [LICENSE](LICENSE) for the project's own code and artwork, and [NOTICE](NOTICE) for what belongs to others.
 
-## Credit
-
-The techniques are inspired by John Nelson's posts on the ArcGIS Blog, and each template links to the post behind it. Textures, thumbnails and sample data were made for this project. No Esri or John Nelson artwork is included.
+The textures, thumbnails and sample data were made for this project. No Esri or John Nelson artwork is stored in it.

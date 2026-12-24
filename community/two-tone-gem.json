@@ -3,7 +3,7 @@
   "version": 1,
   "geom": "point",
   "name": "Two-tone gem",
-  "author": "Cartography Studio contributors",
+  "author": "Cartography Studio",
   "licence": "CC0-1.0",
   "description": "A diamond with a light core. It stays readable at small sizes.",
   "style": {

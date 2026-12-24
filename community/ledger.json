@@ -3,7 +3,7 @@
   "version": 1,
   "geom": "polygon",
   "name": "Ledger",
-  "author": "Cartography Studio contributors",
+  "author": "Cartography Studio",
   "licence": "CC0-1.0",
   "description": "Ruled lines inside a double border, like an old accounts book.",
   "style": {

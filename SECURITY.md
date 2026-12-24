@@ -2,9 +2,7 @@
 
 ## Report a problem
 
-Please do not open a public issue. Use **Report a vulnerability** on the repository's **Security** tab. Include the steps and, if you can, a small example file without private data.
-
-Only the latest version gets fixes.
+Please tell the project's author privately, not in a public post. Include the steps and, if you can, a small example file without private data.
 
 ## How the app protects people
 

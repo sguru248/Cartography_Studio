@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.2.0",
   "description": "Drop in a map file or open an ArcGIS layer, pick a hand-crafted style, and see it on your own data.",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vite",

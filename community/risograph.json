@@ -3,7 +3,7 @@
   "version": 1,
   "geom": "polygon",
   "name": "Risograph",
-  "author": "Cartography Studio contributors",
+  "author": "Cartography Studio",
   "licence": "CC0-1.0",
   "description": "Two inks slightly out of register, as a cheap printer would do it.",
   "style": {

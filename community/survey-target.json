@@ -3,7 +3,7 @@
   "version": 1,
   "geom": "point",
   "name": "Survey target",
-  "author": "Cartography Studio contributors",
+  "author": "Cartography Studio",
   "licence": "CC0-1.0",
   "description": "A crisp ring and centre dot, like a mark on a site plan.",
   "style": {

@@ -3,7 +3,7 @@
   "version": 1,
   "geom": "line",
   "name": "Triple rule",
-  "author": "Cartography Studio contributors",
+  "author": "Cartography Studio",
   "licence": "CC0-1.0",
   "description": "Three fine parallel lines, borrowed from engraved title borders.",
   "style": {
